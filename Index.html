@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Lengkap | Muhammad Fajar Maulana</title>
+    
+    <!-- Link Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- KONFIGURASI WARNA & DASAR --- */
+        :root {
+            --primary: #A3BCCB;
+            --secondary: #CBD5C0;
+            --accent: #00898b;
+            --text-main: #4A4A4A;
+            --white: #ffffff;
+            --grad-all: linear-gradient(135deg, #F7F9F9 0%, #E3EAEB 50%, #00898b 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            color: var(--text-main);
+            overflow-x: hidden;
+            background: var(--grad-all);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* --- ANIMASI BACKGROUND (FLOATING BUBBLES) --- */
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: rise 15s infinite linear;
+        }
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0.5; }
+            100% { transform: translateY(-1200px) scale(1.5); opacity: 0; }
+        }
+
+        /* --- SISTEM NAVIGASI HALAMAN --- */
+        .page {
+            display: none;
+            opacity: 0;
+            width: 100%;
+            min-height: 100vh;
+            padding: 40px 10%;
+            position: absolute;
+            top: 0; left: 0;
+        }
+        .active-page {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOMEPAGE STYLES --- */
+        #homepage {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10%;
+        }
+        .home-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1100px;
+            z-index: 2;
+        }
+        .home-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 25px; }
+        .home-text span { color: #005f61; display: block; }
+
+        /* --- SLIDER 3:4 DENGAN ANIMASI GOYANG --- */
+        .slider-container {
+            width: 375px; 
+            height: 500px; /* Rasio 3:4 murni */
+            position: relative;
+            overflow: hidden;
+            border-radius: 40px;
+            box-shadow: 20px 20px 0px var(--secondary);
+            background: rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            animation: float-shaking 5s ease-in-out infinite;
+        }
+
+        @keyframes float-shaking {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-12px) rotate(1.5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-12px) rotate(-1.5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .category-slider {
+            width: 100%; 
+            height: 350px; 
+            margin-bottom: 30px;
+            border-radius: 25px;
+            animation: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .slider-wrapper { 
+            display: flex; 
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); 
+            height: 100%;
+        }
+        .slider-wrapper img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            flex-shrink: 0; 
+        }
+
+        /* --- TOMBOL --- */
+        .btn-universal {
+            padding: 15px 35px;
+            background-color: var(--text-main);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.4s;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        .btn-universal:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .btn-back { background-color: #7A9EAF; margin-bottom: 20px; }
+
+        /* --- PENYESUAIAN MOBILE (FIX TOMBOL TERPOTONG) --- */
+        @media (max-width: 850px) {
+            #homepage {
+                padding: 20px 5%;
+                align-items: center; /* Menjaga konten tetap di tengah layar vertikal */
+            }
+            .home-container { 
+                flex-direction: column-reverse; 
+                text-align: center;
+                gap: 15px; /* Jarak antara foto dan teks diperkecil */
+            }
+            .slider-container { 
+                width: 240px; 
+                height: 320px; /* Ukuran diperkecil agar teks naik */
+                margin: 0 auto; 
+                box-shadow: 10px 10px 0px var(--secondary); /* Shadow disesuaikan */
+            }
+            .home-text h1 { 
+                font-size: 2.2rem; 
+                margin-bottom: 10px;
+            }
+            .home-text p {
+                font-size: 1rem;
+                margin-bottom: 8px !important;
+            }
+            .btn-universal {
+                margin-top: 5px;
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            .page { padding: 30px 5%; }
+        }
+
+
+        /* --- GRID & CARDS --- */
+        .menu-grid, .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .menu-card, .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary);
+            transition: 0.3s;
+        }
+        .menu-card:hover { transform: scale(1.03); border-color: var(--accent); }
+        .menu-card i { font-size: 3rem; color: #004b6d; margin-bottom: 20px; }
+        
+        .card { text-align: left; border-left: 5px solid var(--primary); border-bottom: none; margin-bottom: 15px; }
+        .card h3, .card h4 { color: #004b6d; margin-bottom: 5px; }
+        .cert-img { width: 100%; margin-top: 15px; border-radius: 15px; border: 1px solid #ddd; }
+
+        /* --- FOOTER KHUSUS (HANYA HALAMAN KATEGORI) --- */
+        .category-footer {
+            margin-top: 60px;
+            padding: 50px 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            color: white;
+        }
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+        }
+        .social-container a {
+            color: white;
+            font-size: 2.2rem;
+            transition: 0.3s ease;
+        }
+        .social-container a:hover {
+            color: var(--secondary);
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 850px) {
+            .home-container { flex-direction: column-reverse; text-align: center; }
+            .slider-container { width: 300px; height: 400px; margin: 0 auto 30px auto; }
+            .home-text h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animasi Latar Belakang -->
+    <div class="bg-animate" id="bubble-container"></div>
+
+    <!-- 1. HALAMAN UTAMA (HOMEPAGE) -->
+    <section id="homepage" class="page active-page">
+        <div class="home-container">
+            <div class="home-text">
+                <h1>Hallo,<br>this is <span>M. Fajar Maulana</span></h1>
+                <p style="margin-bottom: 10px; font-style: italic; opacity: 0.8;">Mahasiswa Teknik Pengolahan Limbah PPNS</p>
+                <p style="margin-bottom: 30px; font-size: 1.2rem;">Mari mengenal lebih dekat</p>
+                <button class="btn-universal" onclick="showPage('portfolio-menu')">Kenal Lebih Dekat <i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="slider-container">
+                <div class="slider-wrapper" id="home-slider">
+                    <!-- 3 Foto Homepage -->
+                    <img src="PASS FOTO BG MERAH.jpg" alt="Foto 1">
+                    <img src="Foto diri 2.jpeg" alt="Foto 2">
+                    <img src="Foto diri 4.jpeg" alt="Foto 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MENU KATEGORI (HALAMAN KEDUA) + FOOTER HUBUNGI SAYA -->
+    <section id="portfolio-menu" class="page">
+        <button class="btn-universal btn-back" onclick="showPage('homepage')"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <h2 style="text-align: center; margin-bottom: 30px; font-size: 2.2rem; color: #004b6d;">Kategori Portofolio</h2>
+        
+        <div class="menu-grid">
+            <div class="menu-card" onclick="showPage('page-profil')">
+                <i class="fas fa-id-card"></i>
+                <h3>Profil & Pendidikan</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">Data diri dan riwayat sekolah</p>
+                <button class="btn-universal">Buka</button>
+            </div>
+            <div class="menu-card" onclick="showPage('page-organisasi')">
+                <i class="fas fa-users"></i>
+                <h3>Organisasi</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">Pengalaman berorganisasi</p>
+                <button class="btn-universal">Buka</button>
+            </div>
+            <div class="menu-card" onclick="showPage('page-kepanitiaan')">
+                <i class="fas fa-tasks"></i>
+                <h3>Kepanitiaan</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">Keterlibatan dalam event</p>
+                <button class="btn-universal">Buka</button>
+            </div>
+            <div class="menu-card" onclick="showPage('page-prestasi')">
+                <i class="fas fa-award"></i>
+                <h3>Prestasi</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">Pencapaian & Sertifikat</p>
+                <button class="btn-universal">Buka</button>
+            </div>
+        </div>
+
+        <!-- FOOTER TERHUBUNG HANYA DI HALAMAN INI -->
+        <footer class="category-footer">
+            <h2 style="color: white; font-size: 1.8rem;">Mari Terhubung</h2>
+            <p style="margin-top: 10px; opacity: 0.9;">Silakan hubungi saya melalui platform di bawah ini:</p>
+            <div class="social-container">
+                <a href="https://wa.me/6285648373125" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com/fajarmln.apr" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:fajarmaulana21@student.ppns.ac.id" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p style="margin-top: 40px; font-size: 0.8rem; opacity: 0.7;">&copy; 2026 Muhammad Fajar Maulana | All Rights Reserved</p>
+        </footer>
+    </section>
+
+    <!-- 3. HALAMAN PROFIL (DATA LENGKAP) -->
+    <style>
+    /* --- CSS KHUSUS TAMPILAN MOBILE (HANDPHONE) --- */
+    @media screen and (max-width: 767px) {
+        
+        /* 1. Paksa semua kontainer untuk mengikuti tinggi asli foto yang panjang */
+        body #page-profil .category-slider,
+        body #page-profil #profil-slider {
+            height: auto !important;
+            max-height: none !important;
+            min-height: 0 !important;
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto !important; /* Agar foto kedua bisa di-swipe ke kanan */
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* 2. Paksa foto agar tetap resolusi panjang dan tidak terpotong */
+        body #page-profil #profil-slider img {
+            width: 100vw !important;        /* Lebar foto pas seukuran layar HP */
+            height: auto !important;        /* KUNCI: Tinggi otomatis memanjang ke bawah */
+            max-height: none !important;    /* Hapus batasan tinggi maksimal jika ada */
+            min-height: auto !important;    /* Hapus batasan tinggi minimal */
+            object-fit: contain !important; /* Menjamin 100% foto terlihat utuh */
+            flex-shrink: 0 !important;      /* Mencegah foto gepeng/menyusut */
+            scroll-snap-align: start;
+            display: block !important;
+        }
+    }
+</style>
+
+<section id="page-profil" class="page">
+    <button class="btn-universal btn-back" onclick="showPage('portfolio-menu')">
+        <i class="fas fa-arrow-left"></i> Kembali
+    </button>
+    
+    <div class="slider-container category-slider">
+        <div class="slider-wrapper" id="profil-slider">
+            <img src="Deskripsi 1.png" alt="Foto Profil">
+            <img src="Deskripsi 3.png" alt="Foto Profil">
+        </div>
+    </div>
+        
+        <div style="background: white; padding: 35px; border-radius: 30px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <h2 style="color: #004b6d;"><i class="fas fa-user"></i> Deskripsi Diri</h2>
+            <p style="margin-top: 15px; line-height: 1.8; text-align: justify;">
+                Halo! Saya <b>Muhammad Fajar Maulana</b> (Maull), lahir di Jombang pada 21 April 2007. Saat ini saya adalah mahasiswa aktif di <b>Politeknik Perkapalan Negeri Surabaya (PPNS)</b> jurusan <b>Teknik Pengolahan Limbah</b> kelas PL25E. Saya merupakan mahasiswa aktif yang antusias dan berdedikasi dalam lingkungan organisasi. Memiliki semangat tinggi untuk kerja sama tim dan berkomitmen untuk suksesnya sebuah acara/proyek. Cepat beradaptasi dan siap berkontribusi penuh dalam divisi yang membutuhkan kreativitas, ketelitian, dan komunikasi yang efektif.
+            </p>
+        </div>
+
+        <h2 style="margin: 30px 0 20px 0; color: #004b6d;"><i class="fas fa-university"></i> Riwayat Pendidikan</h2>
+        <div class="grid-layout">
+            <div class="card">
+                <h4>PPNS (Surabaya)</h4>
+                <p>D4 Teknik Pengolahan Limbah</p>
+                <small>2025 - Sekarang</small>
+            </div>
+            <div class="card">
+                <h4>SMA A. Wahid Hasyim</h4>
+                <p>Tebuireng Jombang</p>
+                <small>2022 - 2025</small>
+            </div>
+            <div class="card">
+                <h4>SMP A. Wahid Hasyim</h4>
+                <p>Tebuireng Jombang</p>
+                <small>2019 - 2022</small>
+            </div>
+            <div class="card">
+                <h4>SDN Pulorejo 4</h4>
+                <p>Ngoro Jombang</p>
+                <small>2013 - 2019</small>
+            </div>
+            <div class="card">
+                <h4>TK Pertiwi 2 Pulorejo</h4>
+                <p>Ngoro Jombang</p>
+                <small>2011 - 2013 </small>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. HALAMAN ORGANISASI (DATA LENGKAP) -->
+    <style>
+    /* --- CSS KHUSUS TAMPILAN MOBILE (HANDPHONE) --- */
+    @media screen and (max-width: 767px) {
+        
+        /* 1. Paksa kontainer organisasi mengikuti tinggi asli foto yang panjang */
+        body #page-organisasi .category-slider,
+        body #page-organisasi #organisasi-slider {
+            height: auto !important;
+            max-height: none !important;
+            min-height: 0 !important;
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto !important; /* Agar foto kedua bisa di-swipe ke kanan */
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* 2. Paksa foto organisasi agar tetap panjang dan tidak terpotong */
+        body #page-organisasi #organisasi-slider img {
+            width: 100vw !important;        /* Lebar foto pas seukuran layar HP */
+            height: auto !important;        /* KUNCI: Tinggi otomatis memanjang ke bawah */
+            max-height: none !important;    /* Hapus batasan tinggi maksimal jika ada */
+            min-height: auto !important;    /* Hapus batasan tinggi minimal */
+            object-fit: contain !important; /* Menjamin 100% foto organisasi terlihat utuh */
+            flex-shrink: 0 !important;      /* Mencegah foto menyusut atau gepeng */
+            scroll-snap-align: start;
+            display: block !important;
+        }
+    }
+</style>
+
+<section id="page-organisasi" class="page">
+    <button class="btn-universal btn-back" onclick="showPage('portfolio-menu')">
+        <i class="fas fa-arrow-left"></i> Kembali
+    </button>
+    
+    <div class="slider-container category-slider">
+        <div class="slider-wrapper" id="organisasi-slider">
+            <img src="Organisasi 2.png" alt="Organisasi 1">
+            <img src="Organisasi 3.png" alt="Organisasi 2">
+        </div>
+    </div>
+        
+        <h2 style="color: #004b6d; margin-bottom: 20px;"><i class="fas fa-users"></i> Pengalaman Organisasi</h2>
+        <div class="grid-layout">
+            <div class="card">
+                <h3>DPM PPNS (Periode 26)</h3>
+                <p><b>Jabatan:</b> Komisi 6 & Koordinator DPM Prodi Teknik Pengolahan Limbah</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Bertanggung jawab dalam pengawasan dan aspirasi mahasiswa di tingkat prodi.</p>
+            </div>
+            <div class="card">
+                <h3>Osis SMA A. Wahid Hasyim</h3>
+                <p><b>Jabatan:</b> Ketua SUB Sie PHBI (Periode 23/24)</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Mengoordinasikan kegiatan hari besar Islam di lingkungan sekolah.</p>
+            </div>
+            <div class="card">
+                <h3>Osis SMA A. Wahid Hasyim</h3>
+                <p><b>Jabatan:</b> Anggota SUB Sie PHBN (Periode 22/23)</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Mengoordinasikan kegiatan hari besar Islam di lingkungan sekolah.</p>
+            </div>
+            <div class="card">
+                <h3>Pengurus Angkatan Arteura'25</h3>
+                <p><b>Jabatan:</b> Anggota Sie Pengembangan Media Sosial Dan PDD</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Mengoordinasikan Pengembangan Sosial Media.</p>
+            </div>
+            <div class="card">
+                <h3>Marching Band SMA AWH</h3>
+                <p><b>Jabatan:</b> Wakil Ketua</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Membantu Mengoordinasikan kegiatan Ekstrakulikular Marching Band.</p>
+            </div>
+            <div class="card">
+                <h3>Marching Band SMP AWH</h3>
+                <p><b>Jabatan:</b> Anggota Divisi Battery</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Anggota Divisi Battery yaitu pemain alat pukul.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. HALAMAN KEPANITIAAN (DATA LENGKAP) -->
+<style>
+    /* --- CSS KHUSUS TAMPILAN MOBILE (HANDPHONE) --- */
+    @media screen and (max-width: 767px) {
+        
+        /* 1. Paksa kontainer kepanitiaan mengikuti tinggi asli foto yang panjang */
+        body #page-kepanitiaan .category-slider,
+        body #page-kepanitiaan #panitia-slider {
+            height: auto !important;
+            max-height: none !important;
+            min-height: 0 !important;
+            display: flex !important;
+            flex-direction: row !important;
+            overflow-x: auto !important; /* Agar foto selanjutnya bisa di-swipe ke kanan */
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* 2. Paksa foto kepanitiaan agar tetap panjang dan tidak terpotong */
+        body #page-kepanitiaan #panitia-slider img {
+            width: 100vw !important;        /* Lebar foto pas seukuran layar HP */
+            height: auto !important;        /* KUNCI: Tinggi otomatis memanjang ke bawah */
+            max-height: none !important;    /* Hapus batasan tinggi maksimal jika ada */
+            min-height: auto !important;    /* Hapus batasan tinggi minimal */
+            object-fit: contain !important; /* Menjamin 100% foto kepanitiaan terlihat utuh */
+            flex-shrink: 0 !important;      /* Mencegah foto menyusut atau gepeng */
+            scroll-snap-align: start;
+            display: block !important;
+        }
+    }
+</style>
+
+<!-- STRUKTUR HTML -->
+<section id="page-kepanitiaan" class="page">
+    <!-- Tombol Kembali -->
+    <button class="btn-universal btn-back" onclick="showPage('portfolio-menu')">
+        <i class="fas fa-arrow-left"></i> Kembali
+    </button>
+    
+    <!-- Kontainer Slider Kepanitiaan -->
+    <div class="slider-container category-slider">
+        <div class="slider-wrapper" id="panitia-slider">
+            <img src="Kepanitiaan1.png" alt="Kepanitiaan 1">
+            <img src="Kepanitiaan2.png" alt="Kepanitiaan 2">
+        </div>
+    </div>
+        
+        <h2 style="color: #004b6d; margin-bottom: 20px;"><i class="fas fa-tasks"></i> Riwayat Kepanitiaan</h2>
+        <div class="grid-layout">
+            <div class="card">
+                <h3>Anniversary TPL ke-12</h3>
+                <p><b>Posisi:</b> Sie Sponsorship</p>
+                <p style="font-size: 0.85rem;">Mencari kemitraan pendanaan untuk kelancaran acara tahunan prodi.</p>
+            </div>
+             <div class="card">
+                <h3>Malam Keakraban PL 25</h3>
+                <p><b>Posisi:</b> OC Publikasi dan Dokumentasi</p>
+                <p style="font-size: 0.85rem;">Mencari kemitraan pendanaan untuk kelancaran acara tahunan prodi.</p>
+            </div>
+            <div class="card">
+                <h3>Vocation 5.0 (2023)</h3>
+                <p><b>Posisi:</b> Sie Keamanan</p>
+                <p style="font-size: 0.85rem;">Menjaga ketertiban dan keamanan selama berlangsungnya acara besar kampus.</p>
+            </div>
+            <div class="card">
+                <h3>Aspectum'24 (2024)</h3>
+                <p><b>Posisi:</b> Sie Sponsorship & Humas</p>
+                <p style="font-size: 0.85rem;">Mencari kemitraan pendanaan untuk kelancaran acara tahunan SMA serta sebagai humas.</p>
+            </div>
+            <div class="card">
+                <h3>Inspeksi Hima Prodi PPNS</h3>
+                <p><b>Posisi:</b> Delegasi Inspeksi HIMATEKPL (DPM)</p>
+                <p style="font-size: 0.85rem;">Melakukan pengawasan jalannya Rapat Kerja Himpunan Mahasiswa.</p>
+            </div>
+             <div class="card">
+                <h3>Rapar Kontroling Hima Prodi</h3>
+                <p><b>Posisi:</b> Sie Humas</p>
+                <p style="font-size: 0.85rem;">Sebagai penghubung dan perantara antara Acara dengan Himpunan Mahasiswa.</p>
+            </div>
+             <div class="card">
+                <h3>Hari Guru 2023</h3>
+                <p><b>Posisi:</b> Koor Acara</p>
+                <p style="font-size: 0.85rem;">Mengkoordinasi jalannya acara serta merancang susunan acara.</p>
+            </div>
+             <div class="card">
+                <h3>Isra mi'raj 2024</h3>
+                <p><b>Posisi:</b> Koor Acara</p>
+                <p style="font-size: 0.85rem;">Mengkoordinasi jalannya acara serta merancang susunan acara.</p>
+            </div>
+            <div class="card">
+                <h3>Jalan Sehat P5 2024</h3>
+                <p><b>Posisi:</b> Sie Keamanan</p>
+                <p style="font-size: 0.85rem;">Menjaga ketertiban dan keamanan selama berjalannya acara.</p>
+            </div>
+            <div class="card">
+                <h3>Gelar Karya P5</h3>
+                <p><b>Posisi:</b> Sie Acara</p>
+                <p style="font-size: 0.85rem;">Mengkoordinasi dan mengawasi jalannya acara serta merancang susunan acara.</p>
+            </div>
+            <div class="card">
+                <h3>D'LAVEST ( Language festival 2024 tingkat Kabupaten )</h3>
+                <p><b>Posisi:</b> Sie Konsumsi</p>
+                <p style="font-size: 0.85rem;">Mengkoordinasi dan sebagai Suplayer makanan untuk panitia, peserta, serta undangan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. HALAMAN PRESTASI (DATA LENGKAP) -->
+    <section id="page-prestasi" class="page">
+        <button class="btn-universal btn-back" onclick="showPage('portfolio-menu')"><i class="fas fa-arrow-left"></i> Kembali</button>
+        
+        <h2 style="color: #004b6d; margin-bottom: 25px;"><i class="fas fa-award"></i> Prestasi & Sertifikat</h2>
+        <div class="grid-layout">
+            <div class="card">
+                <h3>Selengkapnya</h3>
+                <p>Lihat Selengkapnya.</p>
+                <a href="https://drive.google.com/drive/folders/1hU-D6-wJa2vWftqegJBJpwmL2OBGXQ5v?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                <img src="Prestasi.png" class="cert-img" alt="Sertifikat Man">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPT SISTEM -->
+    <script>
+        // Fungsi Navigasi Halaman
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active-page'));
+            
+            const target = document.getElementById(pageId);
+            target.classList.add('active-page');
+            
+            // Scroll ke atas otomatis
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fungsi Slider Otomatis (Fix Width)
+        function initSlider(sliderId) {
+            const slider = document.getElementById(sliderId);
+            if (!slider) return;
+            const images = slider.querySelectorAll('img');
+            if (images.length <= 1) return;
+            
+            let index = 0;
+            setInterval(() => {
+                index = (index + 1) % images.length;
+                const width = slider.offsetWidth;
+                slider.style.transform = `translateX(${-index * width}px)`;
+            }, 3500);
+        }
+
+        // Jalankan saat window load
+        window.onload = function() {
+            initSlider('home-slider');
+            initSlider('profil-slider');
+            initSlider('organisasi-slider');
+            initSlider('panitia-slider');
+        }
+
+        // Efek Gelembung Background
+        const bubbleContainer = document.getElementById('bubble-container');
+        for (let i = 0; i < 18; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 20 + 'px';
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.animationDuration = Math.random() * 10 + 8 + 's';
+            bubble.style.animationDelay = Math.random() * 5 + 's';
+            bubbleContainer.appendChild(bubble);
+        }
+    </script>
+</body>
+</html>
